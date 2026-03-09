@@ -1,0 +1,157 @@
+/* Ładuje 2 fonty z Google Fonts, żeby strona miała ładniejszą czcionkę niż domyślna */
+@import url('https://fonts.googleapis.com/css2?family=Comic+Relief:wght@400;700&family=Stack+Sans+Notch:wght@200..700&display=swap');
+
+/* :root = miejsce na "globalne" zmienne kolorów (dostępne w całym CSS) */
+:root { 
+    --tlo: #FFFFFF;        /* Zmienna koloru tła: biały */
+    --glownytekst: #4C5454;/* Zmienna głównego koloru tekstu: ciemnoszary */
+    --akcent2: #523F38;    /* Dodatkowy kolor akcentowy (tu jeszcze nieużyty) */
+    --akcenty: #FF715B;    /* Główny kolor akcentowy (np. przyciski) */
+    --akcent3: #1EA896;    /* Drugi kolor akcentowy (np. hover) */
+    
+}
+
+/* * = każdy element na stronie */
+* {
+    margin: 0;             /* Usuwa domyślne marginesy przeglądarki */
+    padding: 0;            /* Usuwa domyślne odstępy wewnętrzne */
+}
+
+body {
+    display: flex;                             /* Ustawia układ flex dla całego body */
+    flex-direction: column;                    /* Elementy w body układa pionowo (jeden pod drugim) */
+    background-color: var(--tlo);              /* Kolor tła body bierze z zmiennej --tlo */
+    font-family: "Stack Sans Notch", sans-serif; /* Ustawia główną czcionkę strony */
+}
+
+
+/** Nagłówki tekstów**/
+
+h1, h2, h3, h4, h5, h6 {
+    z-index: 5;            /* Ustawia warstwę nagłówków "wyżej", żeby były nad tłem/overlay */
+}
+
+h1 {
+    font-size: 12em;       /* Bardzo duży rozmiar nagłówka h1 */
+    font-weight: 400;      /* Grubość czcionki: normalna/średnia */
+}
+
+h2 {
+    font-size: 6em;        /* Mniejszy niż h1, ale nadal duży */
+    font-weight: 350;      /* Dość lekka grubość (jeśli font obsługuje taki wariant) */
+}
+
+h3 { 
+    font-size: 3em;        /* Jeszcze mniejszy nagłówek */
+    font-weight: 350;      /* Lekka grubość */
+}
+
+h4 {
+    font-size: 1.5em;      /* Mały nagłówek */
+    font-weight: 300;      /* Jeszcze lżejsza grubość */
+}
+
+.bold {
+    font-weight: 600;      /* Klasa .bold: pogrubia tekst mocniej */
+}
+.jasnytekst {
+    color: var(--tlo);     /* Klasa .jasnytekst: ustawia jasny kolor tekstu (biały) */
+}
+
+
+/*Nawigacja*/
+
+
+nav {
+    display: flex;                         /* Nawigacja jako flex */
+    align-items: center;                   /* Wyrównanie elementów w pionie do środka */
+    justify-content: center;               /* Wyrównanie elementów w poziomie do środka */
+    min-height: 5em;                       /* Minimalna wysokość paska nawigacji */
+    background-color: var(--glownytekst);  /* Tło paska nawigacji */
+    padding: 0 1em;                        /* Odstęp lewy/prawy wewnątrz nav */
+}
+
+.navbuttons {
+    display: flex;             /* Kontener przycisków jako flex */
+    align-items: center;       /* Wyrównuje przyciski pionowo do środka */
+    justify-content: flex-end; /* Wypycha przyciski na prawą stronę kontenera */
+}
+
+
+.logo {
+    width: 2em;            /* Szerokość logo */
+    height: 2em;           /* Wysokość logo */
+    border-radius: 1em;    /* Zaokrągla rogi (tu prawie kółko) */
+}
+
+
+.navbutton {
+    background-color: var(--akcenty); /* Kolor tła przycisku */
+    padding: 1.5em;                   /* Wewnętrzny odstęp -> większy "klikany" obszar */
+    margin: 1em;                      /* Odstęp od innych elementów */
+    border-radius: 1em;               /* Zaokrąglone rogi */
+    color: var(--glownytekst);        /* Kolor tekstu na przycisku */
+    text-decoration: none;            /* Usuwa podkreślenie linku */
+}
+
+.navbutton:hover {
+    background-color: var(--akcent3); /* Po najechaniu myszką zmienia kolor tła */
+}
+
+
+main {
+
+} /* Puste reguły dla <main> - miejsce na style w przyszłości */
+
+.herotext {
+    z-index: 2;                 /* Warstwa tekstu nad tłem/overlay */
+    display: flex;              /* Układ flex dla elementów w sekcji tekstu */
+    justify-content: flex-start;/* Ustawia elementy od początku osi głównej */
+    align-items: flex-start;    /* Ustawia elementy od początku osi poprzecznej */
+    flex-direction: column;     /* Układ pionowy (jeden pod drugim) */
+}
+
+.hero {
+    position: relative;                 /* Potrzebne, aby pseudo-element i absoluty liczyły się względem .hero */
+    width: 100%;                        /* Szerokość całej dostępnej przestrzeni */
+    height: 80em;                       /* Wysoka sekcja hero */
+    background-image: url('screenm.jpg'); /* Obraz jako tło sekcji hero */
+    background-size: cover;             /* Obraz wypełnia cały obszar (może przyciąć) */
+    background-position:center;         /* Obraz wyśrodkowany */
+
+    display: flex;                      /* Hero jako flex */
+    flex-direction: column;             /* Elementy hero pionowo */
+    align-items: center;                /* Wyrównanie elementów do środka w poziomie */
+    justify-content: center;            /* Wyrównanie elementów do środka w pionie */
+}
+
+.przycisk {
+    z-index: 5;             /* Przycisk wyżej niż overlay */
+    position: absolute;     /* Pozycjonowanie dokładne względem .hero */
+    top: 5em;               /* Odstęp od góry .hero */
+    right: 20em;            /* Odstęp od prawej strony .hero */
+}
+
+.hero::before {
+    content: "";                        /* Tworzy pseudo-element (wymagane, żeby był widoczny) */
+    position: absolute;                 /* Nakładka pozycjonowana na całym .hero */
+    top: 0;                             /* Start od góry */
+    left: 0;                            /* Start od lewej */
+    width: 100%;                        /* Szerokość całego hero */
+    height: 100%;                       /* Wysokość całego hero */
+    background-color: rgba(0, 0, 0, 0.9); /* Czarna półprzezroczysta (tu prawie nieprzezroczysta) warstwa */
+    z-index: 1;                         /* Nakładka nad tłem, ale pod tekstem/przyciskiem */
+}
+
+
+
+
+
+
+footer {
+    display: flex;                         /* Stopka jako flex */
+    flex-direction: row;                   /* Elementy stopki w jednym rzędzie */
+    justify-content: space-evenly;         /* Równe odstępy między elementami */
+    background-color: var(--glownytekst);  /* Kolor tła stopki */
+    padding: 1.5em;                        /* Wewnętrzne odstępy stopki */
+}
